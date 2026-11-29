@@ -8,17 +8,24 @@ class LitGPT(pl.LightningModule):
         super().__init__()
         self.save_hyperparameters()
         self.model = GPTModel(model_cfg)
-
-        self.model.load_state_dict(torch.load(train_cfg.get("pretrained_path", "twin_gpt_initial.pth")))
         
+        try:
+            self.model.load_state_dict(torch.load(train_cfg.get("pretrained_path", "twin_gpt_initial.pth")))
+            print (f"Loaded checkpoint")
+        except Exception as e:
+            print (f"[info]: checkpoint load failed")
+            
         self.lr = train_cfg["lr"]
         self.epoch = train_cfg["epoch"]
         self.weight_decay = train_cfg["weight_decay"]
         self.warmup_steps = train_cfg.get("warmup_steps", 1000)
         self.criterion = nn.CrossEntropyLoss(ignore_index=-100)
 
-    def forward(self, x):
-        return self.model(x)
+    def forward(self, x, use_cache=False):
+        return self.model(x, use_cache=use_cache)
+
+    def reset_kv_cache(self):
+        self.model.reset_kv_cache()
 
     def training_step(self, batch, batch_idx):
         input_batch, target_batch = batch
