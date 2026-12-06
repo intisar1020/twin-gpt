@@ -5,7 +5,7 @@ import time
 import requests
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL_NAME = "qwen3.5:2b"
+MODEL_NAME = "qwen3.5:9b"
 
 SFT_INSTRUCTIONS = [
     "Organize the items and quantities from this messy transcription into a clear, helpful note.",

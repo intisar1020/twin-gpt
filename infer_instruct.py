@@ -56,6 +56,7 @@ def main():
             top_k=TOP_K,
             eos_id=eos_id,
         )
+        print (f"Dim of output is: {output_ids.shape}")
         output_text = tokenizer.decode(output_ids[0].tolist())
         response_only = output_text[len(prompt):].strip()
         response_only = response_only.split("<|endoftext|>")[0].strip()  # i am manually adding this to stop at end token

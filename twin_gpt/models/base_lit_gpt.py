@@ -22,6 +22,7 @@ class BaseLitGPT(pl.LightningModule, ABC):
         self.epochs = train_cfg.get("epoch", 1)
         self.weight_decay = train_cfg.get("weight_decay", 0.01)
         self.warmup_steps = train_cfg.get("warmup_steps", 1000)
+        self.t_max = train_cfg.get("epoch", 5)
 
     def _load_pretrained(self, path: str | None) -> None:
         if not path:

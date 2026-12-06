@@ -1,4 +1,4 @@
-from twin_gpt.models.lit_gpt import LitGPT
+from twin_gpt.models.lit_gpt import LitGPTSFT
 from scripts.generate import generate
 import tiktoken
 import torch
@@ -42,9 +42,9 @@ def text_to_token_ids(text, tokenizer):
 def get_model(ckpt_path, device):
     # fix: load the checkpoint supplied by --ckpt_path instead of relying on the config default.
     if ckpt_path.endswith(".ckpt"):
-        model = LitGPT.load_from_checkpoint(ckpt_path, map_location=device)
+        model = LitGPTSFT.load_from_checkpoint(ckpt_path, map_location=device)
     else:
-        model = LitGPT(cfg["model"], cfg["train"])
+        model = LitGPTSFT(cfg["model"], cfg["train"])
         state_dict = torch.load(ckpt_path, map_location=device, weights_only=True)
         if state_dict and all(key.startswith("model.") for key in state_dict):
             state_dict = {
@@ -81,7 +81,7 @@ def chat():
             eos_id=eos_id,
         )
         output_text = tokenizer.decode(output_ids[0].tolist())
-        response_only = output_text[len(prompt):].strip()
+        response_only = output_text.strip() #output_text[len(prompt):].strip()
         response_only = response_only.split("<|endoftext|>")[0].strip()
         print(f"Model: {response_only}")
 

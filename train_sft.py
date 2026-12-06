@@ -70,9 +70,9 @@ def main():
 
     tokenizer = tiktoken.get_encoding("gpt2")
     checkpoint_callback = pl.callbacks.ModelCheckpoint(
-        monitor="val_loss",
+        monitor="train_loss",
         dirpath="logs/checkpoints",
-        filename="sft-transcription-{epoch:02d}-{val_loss:.4f}",
+        filename="sft-transcription-{epoch:02d}-{train_loss:.4f}",
         save_top_k=2,
         mode="min"
     )
